@@ -63,44 +63,42 @@ template<class T,class... A>void _dbg(const char* s,const T& x,const A&... r){
     Time: 
     Padrão: 
     
-
+    
 */
 
 void solve() {
-    ll n; cin>>n; 
-    vector<vector<ll>> mat(n, vector<ll>(n, -1));
-
+    ll n; cin>>n; if (n == 1) {cout << 1 << '\n'; return;}
+    vector<vector<ll>> mat(500, vector<ll>(500, -1));
+    mat[250][250] = 1;
     
-    ll i = n/2, j = (n-1)/2;
+    vector<ll> di = {0, -1, 0, 1}; 
+    vector<ll> dj = {1, 0, -1, 0};
     
-    mat[i][j] = 1;
+    ll i = 250, j = 250;
+    ll qt = n*n;
     
-    if (n > 1) {
-        vector<ll> di = {0, -1, 0, 1}; 
-        vector<ll> dj = {1, 0, -1, 0};
-        
-        ll qt = n*n;
-        ll dir = 0;
-        
-        i = i + di[dir], j = j + dj[dir]; 
-        mat[i][j] = 2;
-        
-        for (ll k = 3; k <= qt; k++) {
-            ll nd = (dir + 1) % 4;
-            if (mat[i + di[nd]][j + dj[nd]] == -1) dir = nd;
-            i += di[dir];
-            j += dj[dir];
-            mat[i][j] = k;
-        }
-        
-    }
-    for (int r = 0; r < n; r++) {
-        for (int c = 0; c < n; c++) {
-            cout << setw(4) << mat[r][c];
-        }
-        cout << '\n';
+    ll dir = 0;
+    i = i + di[dir], j = j + dj[dir]; mat[i][j] = 2;
+    
+    for (ll k = 3; k <= qt; k++) {
+        ll nd = (dir + 1) % 4;
+        if (mat[i + di[nd]][j + dj[nd]] == -1) dir = nd;
+        i += di[dir];
+        j += dj[dir];
+        mat[i][j] = k;
     }
     
+    bool b1 = 0;
+    f (i, 0, 500) {
+        b1 = 0;
+        f (j, 0, 500) {
+            if (mat[i][j] != -1) {
+                cout << mat[i][j] << " ";
+                b1 = 1;
+            }
+        }
+        if (b1) cout << '\n';
+    }
 
 
 }
