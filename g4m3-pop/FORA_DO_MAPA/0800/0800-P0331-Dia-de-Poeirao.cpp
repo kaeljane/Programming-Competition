@@ -85,7 +85,7 @@ void solve() {
         vp[i].first = nomeTime; vp[i].second = qt;
 
     }
-    sort(rall(vp), kk);
+    sort(rall(vp), kk); 
 
     for (ll i = 0; i < n; i++) {
         cout << vp[i].first << " " << vp[i].second << '\n';
