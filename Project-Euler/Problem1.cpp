@@ -59,22 +59,23 @@ template<class T,class... A>void _dbg(const char* s,const T& x,const A&... r){
 
 #define dbg(...) _dbg(#__VA_ARGS__, __VA_ARGS__)
 
-/* (mind) 
-    Time: 
-    Padrão: 
-    
-    
-*/
 
 void solve() {
-    ll n; 
-    ll sum = 0;
-    for (ll i = 1; i < n; i++) {
-        if (i % 3 == 0) sum += i;
-        else if (i % 5 == 0) sum += i;
-    }
+    ll n; cin>>n;
+    n = n-1;   
+    ll resp1 = n / 3;
+    ll resp2 = n / 5;
+    ll resp3 = n / 15;
+    
+    ll max3 = resp1 * 3;
+    ll max5 = resp2 * 5;
+    ll max15 = resp3 * 15;
+    
+    ll form = (max3 * ((n/3) +1)) / 2;
+    ll form2 = (max5 * ((n/5)+1)) / 2;
+    ll form3 = (max15 * ((n/15)+1)) / 2;
 
-    cout << sum << '\n';
+    cout << form + form2 - form3 << '\n';
 
 
 }
